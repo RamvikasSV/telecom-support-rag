@@ -15,6 +15,15 @@ A Retrieval-Augmented Generation (RAG) customer care chatbot for telecom support
 - **Serverless-Ready Vector Store**: Uses Google `gemini-embedding-001` (768-dim) with a compact JSON vector index (`data/vector_store.json`, ~610 KB) and lexical fallback so the app runs cleanly on Vercel Serverless Functions with fast cold starts and zero PyTorch/ChromaDB runtime bloat.
 - **CLI Mode**: Interactive terminal chat via `python main.py`.
 
+## Two Supported Modes
+
+This repository supports **both** a lightweight serverless architecture (deployed live on Vercel) and the classic local ChromaDB + HuggingFace + Streamlit stack:
+
+| Mode | Entrypoint | Embeddings & Vector Store | Use Case |
+|---|---|---|---|
+| **Serverless / Production (Default)** | `app.py` (FastAPI + SSE UI) | Google `gemini-embedding-001` + `data/vector_store.json` | Live Vercel deployment & fast local API/UI |
+| **Local Classic RAG** | `local_chroma/streamlit_app.py` | Local `all-MiniLM-L6-v2` + `ChromaDB` (`chroma_store/`) | Full local vector DB + Streamlit portfolio demo |
+
 ## Architecture
 
 ```
@@ -109,6 +118,30 @@ ChatPromptTemplate + History → Qwen3.8-27B (Groq) → Streamed Answer + Source
 
    ```bash
    python main.py
+   ```
+
+## Running the Classic ChromaDB + Streamlit Edition (Local)
+
+If you want to run the standard local **ChromaDB + HuggingFace (`all-MiniLM-L6-v2`) + Streamlit** stack:
+
+1. **Install local dependencies**
+
+   ```bash
+   pip install -r requirements-local.txt
+   ```
+
+2. **Ingest data into ChromaDB (`chroma_store/`)**
+
+   ```bash
+   python local_chroma/ingest_all.py
+   ```
+
+3. **Run the Streamlit UI or Chroma CLI**
+
+   ```bash
+   streamlit run local_chroma/streamlit_app.py
+   # Or CLI mode:
+   python local_chroma/cli.py
    ```
 
 ## Re-Ingesting Data

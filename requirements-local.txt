@@ -1,0 +1,10 @@
+# Additional dependencies for the local ChromaDB + HuggingFace + Streamlit edition
+# Install with: pip install -r requirements-local.txt
+-r requirements.txt
+streamlit>=1.39.0
+langchain-chroma>=0.1.4
+langchain-huggingface>=0.1.2
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+pypdf>=5.0.0
+langchain-text-splitters>=0.3.0

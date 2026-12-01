@@ -19,6 +19,15 @@ ingest = [
     "pypdf>=5.0.0",
     "langchain-text-splitters>=0.3.0",
 ]
+local = [
+    "streamlit>=1.39.0",
+    "langchain-chroma>=0.1.4",
+    "langchain-huggingface>=0.1.2",
+    "chromadb>=0.5.0",
+    "sentence-transformers>=3.0.0",
+    "pypdf>=5.0.0",
+    "langchain-text-splitters>=0.3.0",
+]
 
 [tool.vercel]
 entrypoint = "app:app"
