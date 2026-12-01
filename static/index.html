@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telecom Support Chat</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">📡</span>
+          <div>
+            <h1>Telecom Support</h1>
+            <p class="brand-caption">Powered by RAG · Qwen3.8-27B on Groq</p>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <div class="kb-status" id="kb-status">
+        <span class="kb-pill">Loading knowledge base…</span>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Sample questions</div>
+        <div class="section-subtitle">Click one to send it instantly.</div>
+        <div id="sample-list" class="sample-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="clear-btn" class="clear-btn" type="button">
+          <span aria-hidden="true">🗑️</span> Clear conversation
+        </button>
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <header class="chat-header">
+        <button id="open-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
+        <div>
+          <h2>Customer Care Assistant</h2>
+          <p>Ask me anything about your mobile service — connectivity, billing, SIM, roaming, and more.</p>
+        </div>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <div class="empty-badge">📡 3-Source RAG Knowledge Base</div>
+          <h3>How can I help with your mobile service today?</h3>
+          <p>I search across official FAQs, resolved support tickets, and the Telecom Technical Reference Guide to give you step-by-step answers.</p>
+          <div id="quick-chips" class="quick-chips"></div>
+        </div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form id="chat-form" class="composer">
+          <input
+            id="question-input"
+            type="text"
+            placeholder="Describe your issue…"
+            autocomplete="off"
+            maxlength="2000"
+            required
+          />
+          <button id="send-btn" type="submit" aria-label="Send message">
+            <span>Send</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
