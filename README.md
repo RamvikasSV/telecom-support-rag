@@ -1,5 +1,7 @@
 # Telecom Support RAG Chatbot
 
+**Live Demo:** [https://telecom-support-rag.vercel.app](https://telecom-support-rag.vercel.app)
+
 A Retrieval-Augmented Generation (RAG) customer care chatbot for telecom support. It answers questions about mobile connectivity, billing, SIM issues, and roaming by retrieving relevant context from three knowledge sources and streaming responses with **Qwen3.8-27B** via **Groq**.
 
 ## Features
